@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Mishra | AI Developer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    transition:0.4s;
+}
+
+body.light{
+    background:#f4f4f4;
+    color:#222;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00f5ff;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:120px 20px 60px;
+}
+
+.profile-img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    border:4px solid #00f5ff;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+h1{ font-size:2.5rem; }
+
+.typing{
+    color:#00f5ff;
+    font-weight:bold;
+}
+
+/* Buttons */
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:10px 25px;
+    background:#00f5ff;
+    color:black;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Sections */
+.section{
+    padding:80px 20px;
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* Glass Effect */
+.glass{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* Projects */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+    transition:0.4s;
+    transform-style:preserve-3d;
+}
+
+.project-card:hover{
+    transform:rotateY(8deg) rotateX(8deg) scale(1.05);
+}
+
+.project-card img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.live-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 20px;
+    background:#ffcc00;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* Contact */
+form input, form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+form button{
+    padding:10px 20px;
+    background:#00f5ff;
+    border:none;
+    border-radius:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Animation */
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:768px){
+    h1{font-size:1.8rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+    <img src="profile.jpg" class="profile-img">
+    <h1>Hi, I'm Rohan Mishra</h1>
+    <p>I am a <span class="typing"></span></p>
+
+    <a href="resume.pdf" target="_blank" class="btn">View Resume</a>
+    <a href="https://github.com/rohan1519" class="btn">GitHub</a>
+    <a href="https://www.linkedin.com/in/your-linkedin-rohan-mishra-03316a241/" target="_blank" class="btn">LinkedIn</a>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="section hidden">
+<div class="glass">
+<h2>About Me</h2>
+<p>Passionate AI Developer building Deep Learning & Real-World AI Applications.</p>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section hidden">
+<div class="glass">
+<h2>Skills</h2>
+<p>Python | ML | Deep Learning | HTML | CSS | JavaScript</p>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section hidden">
+<div class="glass">
+<h2>Education</h2>
+<p>B.Tech CSE (2022-2026)</p>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section hidden">
+<div class="glass">
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+    <img src="skin-cancer.jpg" alt="Skin Cancer Detection">
+    
+    <h3>Skin Cancer Detection</h3>
+    
+    <p>
+        Developed a Deep Learning model using CNN to classify 
+        skin cancer images with high accuracy. 
+        Built using TensorFlow & Keras and deployed with Gradio UI.
+    </p>
+
+    </a>
+</div>
+</div>
+
+<div class="project-card">
+    <h3>Fake Video Detection Using ANN</h3>
+    <p>
+        Built a machine learning model using Artificial Neural Networks (ANN) 
+        to identify deepfake or manipulated video content. 
+        Trained the model on multiple datasets to enhance detection accuracy 
+        and reduce false predictions.
+    </p>
+    <p><strong>Tech Used:</strong> Python, ANN, OpenCV, NumPy, ML Algorithms</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="section hidden">
+<div class="glass">
+<h2>Certificates</h2>
+
+<div class="certificate-card">
+
+    <div class="cert-header">
+        <h3>Python Developer Summer Training</h3>
+        <span>September 2023 – November 2023 | Aptron, Noida</span>
+    </div>
+
+    <ul>
+        <li>Learned core Python concepts, OOPs and practiced logic building through coding exercises.</li>
+        <li>Worked on basic Python programs and real-world mini projects.</li>
+    </ul>
+
+</div>
+
+<div class="certificate-card">
+
+    <div class="cert-header">
+        <h3>Python Programming</h3>
+        <span>August 2025 | Coding Seekho</span>
+    </div>
+
+    <ul>
+        <li>Gained practical knowledge of Python programming fundamentals.</li>
+        <li>Strengthened programming foundation through continuous practice.</li>
+        <li>Created and implemented a Python-based mini project.</li>
+    </ul>
+
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section hidden">
+<div class="glass">
+    <div style="margin-bottom:20px; text-align:center;">
+
+    <p>
+        📧 Email: 
+        <a href="yashmishra0885@gmail.com" style="color:#00f5ff; text-decoration:none;">
+            yashmishra0885@gmail.com
+        </a>
+    </p>
+
+    <p>
+        📞 Phone: 
+        <a href="tel:+919696560477" style="color:#00f5ff; text-decoration:none;">
+            +91 96996560477
+        
+        </a>
+    </p>
+
+</div>
+
+<script>
+const text=["AI Developer","Python Programmer","ML Enthusiast"];
+let count=0,index=0,currentText="",letter="";
+(function type(){
+if(count===text.length){count=0;}
+currentText=text[count];
+letter=currentText.slice(0,++index);
+document.querySelector(".typing").textContent=letter;
+if(letter.length===currentText.length){
+count++;index=0;setTimeout(type,1000);
+}else{setTimeout(type,100);}
+})();
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
