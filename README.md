@@ -15,6 +15,7 @@ The goal of this portfolio is to present my work and make it easier for recruite
 - GitHub project links
 - Contact section
 - Smooth navigation
+- resume add
 
 ---
 
